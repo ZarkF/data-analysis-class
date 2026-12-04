@@ -12,3 +12,7 @@
 | --- | --- | --- |
 | HW01 | Data Types, Functions and Conditionals | [20234080121_曾凯锋_hw01.ipynb](20234080121_曾凯锋_hw01.ipynb) |
 | EXP01 | Python基础与数据处理入门 | [20234080121_曾凯锋_exp01.ipynb](20234080121_曾凯锋_exp01.ipynb) |
+| HW03 | NumPy、Matplotlib 与 pandas | [20234080121_曾凯锋_hw03.ipynb](20234080121_曾凯锋_hw03.ipynb) |
+| EXP03 | 正则表达式与网络结构化数据 | [20234080121_曾凯锋_exp03.ipynb](20234080121_曾凯锋_exp03.ipynb) |
+
+数据文件（HW03 提交附件）：[Iris.csv](Iris.csv) / [iris_corrected.csv](iris_corrected.csv)
