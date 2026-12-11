@@ -4,3 +4,11 @@ __pycache__/
 .DS_Store
 exp01_data/
 student_utils.py
+# HW05 生成的数据文件
+mobydick.txt
+mobydick.Lines-with-*.txt
+rows.txt
+file_row_processing.sh
+post_processing_file.txt
+/x??
+/part-??
