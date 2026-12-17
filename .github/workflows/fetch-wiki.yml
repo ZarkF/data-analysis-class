@@ -14,6 +14,8 @@ jobs:
       - name: Fetch Wikipedia pages for coursework
         run: |
           mkdir -p wiki_cache
+          curl -sL -o wiki_cache/Chinook_Sqlite.sqlite https://raw.githubusercontent.com/lerocha/chinook-database/master/ChinookDatabase/DataSources/Chinook_Sqlite.sqlite
+          ls -l wiki_cache/Chinook_Sqlite.sqlite
           python3 -c "
           import urllib.request, pathlib
           urls = {
