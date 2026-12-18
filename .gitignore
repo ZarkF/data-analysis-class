@@ -12,3 +12,6 @@ file_row_processing.sh
 post_processing_file.txt
 /x??
 /part-??
+
+# HW06 生成的数据库
+big10.db
