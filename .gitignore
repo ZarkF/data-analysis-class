@@ -15,3 +15,6 @@ post_processing_file.txt
 
 # HW06 生成的数据库
 big10.db
+
+# EXP07 本机 FashionMNIST 数据集（不入库；TensorBoard 日志 runs/ 入库）
+/data/
