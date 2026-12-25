@@ -1,0 +1,27 @@
+EXP08 现场检查代码真实运行输出（Apache Spark Standalone 3.5.10，1 Master + 2 Worker JVM 节点）
+执行脚本：exp08_spark_check.py（代码与实验 PDF 完全一致）
+退出码：0（两条 assert 均通过，spark.stop() 正常执行）
+========================================================================
+[等待中] 已注册 Executor 数: 2 / 期望: 2
+
+Cluster Information:
+- Number of executors (不含 Driver): 2
+- Executor/Driver 记录总数: 3
+
+Executor 0:
+- ID: 1
+- Host: spark-worker-2:56485
+- Active: True
+- Memory Used: 0 / 455501414
+- Cores: 2
+
+Executor 1:
+- ID: 0
+- Host: spark-worker-1:56486
+- Active: True
+- Memory Used: 0 / 455501414
+- Cores: 2
+
+Driver:
+- Host: localhost:52741
+- Cores: 0

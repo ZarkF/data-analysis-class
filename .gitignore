@@ -18,3 +18,7 @@ big10.db
 
 # EXP07 本机 FashionMNIST 数据集（不入库；TensorBoard 日志 runs/ 入库）
 /data/
+
+# EXP08 本地临时运行目录
+/exp08_run/
+/exp08_data/

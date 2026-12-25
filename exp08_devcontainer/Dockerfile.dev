@@ -1,0 +1,12 @@
+FROM apache/spark:3.5.3
+
+USER root
+
+# 集群镜像自带 /opt/spark（SPARK_HOME=/opt/spark），按实验要求安装 pyspark、findspark、requests
+RUN pip3 install --no-cache-dir pyspark==3.5.3 findspark requests jupyterlab
+
+ENV SPARK_HOME=/opt/spark
+ENV PYTHONPATH=/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.7-src.zip
+
+USER spark
+WORKDIR /workspace

@@ -1,0 +1,16 @@
+{
+  "name": "EXP08 PySpark Cluster",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter"
+      ]
+    }
+  },
+  "postCreateCommand": "python -c \"import pyspark, findspark, requests; print('pyspark / findspark / requests OK')\""
+}

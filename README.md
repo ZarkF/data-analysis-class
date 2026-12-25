@@ -20,6 +20,7 @@
 | EXP06 | Numba CUDA 图像卷积性能比较 | [20234080121_曾凯锋_exp06.ipynb](20234080121_曾凯锋_exp06.ipynb) |
 | HW07 | 图数据库：Northwind 从 RDBMS 迁移到 Neo4j 与 Cypher 查询 | [20234080121_曾凯锋_hw07.ipynb](20234080121_曾凯锋_hw07.ipynb) |
 | EXP07 | PyTorch CUDA 与 TensorBoard 观察 FashionMNIST 训练（按要求不提交 ipynb） | [exp07_fashionmnist.py](exp07_fashionmnist.py) |
+| EXP08 | PySpark 集群节点检查（按要求不提交 ipynb） | [exp08_spark_check.py](exp08_spark_check.py) |
 
 数据文件（HW03 提交附件）：[Iris.csv](Iris.csv) / [iris_corrected.csv](iris_corrected.csv)
 
@@ -58,3 +59,53 @@
 | 5 | 0.3702 | 85.95% |
 
 ![EXP07 TensorBoard 曲线](exp07_tensorboard.png)
+
+## EXP08 说明（PySpark 集群节点检查）
+
+按要求 **不提交 `.ipynb` 文件**。现场检查代码完整保存在 [exp08_spark_check.py](exp08_spark_check.py)，与实验 PDF 中唯一的 Python 代码框内容完全一致：连接 `spark://spark-master:7077`，轮询 `/executors` 接口等待 2 个 Executor 注册，展示 2 个 Executor 和 1 个 Driver 信息，并通过两条 `assert` 校验数量后 `spark.stop()`。
+
+现场运行步骤（课程提供的 Dev Container）：
+1. 进入开发容器，确认 Python 环境已安装 `pyspark`、`findspark`、`requests`（未安装则执行 `pip install pyspark findspark requests`）。
+2. 打开 Jupyter，新建一个代码框，将 `exp08_spark_check.py` 的全部内容粘贴进去运行；也可在容器终端直接执行 `python exp08_spark_check.py`。
+3. 预期输出：2 个非 Driver 的 Executor（本次实测 Host 分别为 `spark-worker-2:...`、`spark-worker-1:...`，各 2 核）和 1 个 Driver（`localhost:...`），`Number of executors (不含 Driver): 2`、`Executor/Driver 记录总数: 3`，两条断言无报错退出。
+4. 若本机已转发 8080 端口，浏览器打开 <http://localhost:8080/>，在 Spark Master Web UI 的 Workers 列表核对 2 个 `ALIVE` 的 Worker 节点。
+
+本仓库另附一套可直接复现的 Dev Container 配置（`apache/spark:3.5.3`：1 个 `spark-master` + 2 个 Worker `spark-worker-1`/`spark-worker-2` + 预装 `pyspark`、`findspark`、`requests` 的 `dev` 开发容器），使用说明见 [exp08_devcontainer/README.md](exp08_devcontainer/README.md)。
+
+### 本次真实运行验证记录
+
+由于本机 Windows 无 Docker/WSL 权限，本次在本机直接用 Apache Spark 3.5.10 的 Standalone Master/Worker 启动类真实启动了 **1 个 Master 进程（`spark-master:7077`）+ 2 个独立 Worker JVM 进程（`spark-worker-1`、`spark-worker-2`）**，并在 Driver 进程中**原样执行** `exp08_spark_check.py`（未修改代码），运行退出码为 `0`，两条断言全部通过。完整标准输出见 [exp08_run_output.txt](exp08_run_output.txt)。
+
+核心输出：
+
+```text
+[等待中] 已注册 Executor 数: 2 / 期望: 2
+
+Cluster Information:
+- Number of executors (不含 Driver): 2
+- Executor/Driver 记录总数: 3
+
+Executor 0:
+- ID: 1
+- Host: spark-worker-2:56485
+- Active: True
+- Memory Used: 0 / 455501414
+- Cores: 2
+
+Executor 1:
+- ID: 0
+- Host: spark-worker-1:56486
+- Active: True
+- Memory Used: 0 / 455501414
+- Cores: 2
+
+Driver:
+- Host: localhost:52741
+- Cores: 0
+```
+
+Spark Master Web UI（<http://localhost:8080/>）截图：Workers 列表中 `spark-worker-1:7078`、`spark-worker-2:7079` 两个节点均为 `ALIVE`，`CheckWorkerCount` 应用正在运行（Cores 4 Total, 4 Used）：
+
+![EXP08 Spark Master Web UI（运行中，2 个 Worker ALIVE）](exp08_master_ui.png)
+
+`spark.stop()` 后的完成态（`FINISHED`）：![EXP08 完成态](exp08_master_ui_finished.png)
